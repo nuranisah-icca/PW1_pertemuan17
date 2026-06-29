@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Contoh Inheritance JavaScript</h2>
+<p id="hasil"></p>
+<script>
+class Orang {
+    constructor(nama) {
+        this.nama = nama;
+    }
+    sapa() {
+        return `Halo saya ${this.nama}`;
+    }
+}
+class Dosen extends Orang {
+    constructor(nama, matkul) {
+        super(nama);
+        this.matkul = matkul;
+    }
+    info() {
+        return `${this.sapa()} dan mengajar ${this.matkul}`;
+    }
+}
+const dosen1 = new Dosen("Pak Budi", "Pemrograman Web");
+document.getElementById("hasil").innerHTML =
+    dosen1.info();
+</script>
+</body>
+</html>
+

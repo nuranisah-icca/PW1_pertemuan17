@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class js</title>
+</head>
+<body>
+
+<h2>Contoh Class JavaScript</h2>
+
+<p id="hasil"></p>
+
+<script>
+class Mahasiswa {
+    constructor(nama, jurusan) {
+        this.nama = nama;
+        this.jurusan = jurusan;
+    }
+
+    perkenalan() {
+        return `Halo, saya ${this.nama} dari jurusan ${this.jurusan}`;
+    }
+};
+
+const mhs1 = new Mahasiswa("John", "Teknik elektro");
+
+document.getElementById("hasil").innerHTML =
+    mhs1.perkenalan();
+</script>
+</body>
+</html>

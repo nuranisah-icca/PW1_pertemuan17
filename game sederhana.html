@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Game Batu Gunting Kertas</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#f4f6f9;
+    padding:50px;
+}
+
+h1{
+    color:#333;
+}
+
+.container{
+    background:white;
+    max-width:600px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+button{
+    padding:15px 25px;
+    margin:10px;
+    font-size:18px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#hasil{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+#skor{
+    margin-top:20px;
+    font-size:20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎮 Batu Gunting Kertas</h1>
+<p>Pilih salah satu:</p>
+<button onclick="game.mainkan('Batu')">🪨 Batu</button>
+<button onclick="game.mainkan('Gunting')">✂️ Gunting</button>
+<button onclick="game.mainkan('Kertas')">📄 Kertas</button>
+<div id="hasil"></div>
+<div id="skor">
+Player : <span id="player">0</span> |
+Komputer : <span id="komputer">0</span>
+</div>
+</div>
+<script>
+class Game {
+    constructor(){
+        this.skorPlayer = 0;
+        this.skorKomputer = 0;
+    }
+    updateSkor(){
+        document.getElementById("player").innerText =
+            this.skorPlayer;
+        document.getElementById("komputer").innerText =
+            this.skorKomputer;
+    }}
+class BatuGuntingKertas extends Game {
+    constructor(){
+        super();
+    }
+    pilihanKomputer(){
+        const pilihan = [
+            "Batu",
+            "Gunting",
+            "Kertas"
+        ];
+        return pilihan[
+            Math.floor(Math.random()*3)
+        ]; }
+    tentukanPemenang(player, komputer){
+        if(player === komputer){
+            return "Seri";
+        }
+        if(
+            (player === "Batu" && komputer === "Gunting") ||
+            (player === "Gunting" && komputer === "Kertas") ||
+            (player === "Kertas" && komputer === "Batu")
+        ){
+            this.skorPlayer++;
+            return "Menang";
+        }
+        this.skorKomputer++;
+        return "Kalah";}
+    mainkan(pilihanPlayer){
+        const pilihanKomp =
+            this.pilihanKomputer();
+        const hasil =
+            this.tentukanPemenang(
+                pilihanPlayer,
+                pilihanKomp
+            );
+        document.getElementById("hasil")
+        .innerHTML = `
+            Kamu memilih <b>${pilihanPlayer}</b><br>
+            Komputer memilih <b>${pilihanKomp}</b><br><br>
+            Hasil: <b>${hasil}</b>`;
+        this.updateSkor();
+    }}
+const game = new BatuGuntingKertas();
+</script>
+</body>
+</html>
+
